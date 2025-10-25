@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ClipNote - Smart Research Collector",
+  "description": "A privacy-focused research assistant that uses Chrome's built-in Gemini Nano for local text processing",
+  "version": "1.0.0",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "tabs",
+    "ai",
+    "sidePanel",
+    "activeTab",
+    "scripting"
+  ],
+  "icons": {
+    "48": "icon48.svg"
+  },
+  "action": {
+    "default_popup": "src/pages/popup/index.html",
+    "default_icon": "icon48.svg"
+  },
+  "side_panel": {
+    "default_path": "src/pages/sidepanel/index.html"
+  },
+  "options_page": "src/pages/options/index.html",
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["assets/contentScript.js"],
+      "css": ["assets/Popup.css"]
+    }
+  ]
+}
